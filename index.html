@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=1920">
+	<title>HUNEE OTT</title>
+	<link rel="stylesheet"
+		href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+	<!-- 편집 사이드바 -->
+	<aside class="editor" id="editor" aria-label="편집">
+		<nav class="editor__rail" role="tablist" aria-orientation="vertical" aria-label="편집 구분">
+			<button class="editor__tab" type="button" role="tab" data-tab="info" aria-selected="true">작품 정보</button>
+			<button class="editor__tab" type="button" role="tab" data-tab="card" aria-selected="false">카드</button>
+			<button class="editor__theme" id="theme" type="button" aria-pressed="false" aria-label="화이트 모드로 전환"
+				title="화이트 모드로 전환">
+				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor" />
+				</svg>
+				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="12" r="4.2" fill="currentColor" />
+					<path
+						d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
+						stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+				</svg>
+			</button>
+		</nav>
+		<div class="editor__main">
+			<div class="editor__head">
+				<h2>편집</h2>
+				<button class="editor__btn" id="reset" type="button">초기화</button>
+				<button class="editor__btn" id="close" type="button" aria-label="사이드바 닫기">닫기</button>
+			</div>
+			<div id="editor-body"></div>
+			<div class="editor__foot">
+				<button class="editor__action editor__action--save" id="save" type="button">현재 상태 저장</button>
+				<button class="editor__action editor__action--capture" id="capture" type="button">이미지로 저장</button>
+				<p class="editor__saved" id="saved-at" aria-live="polite"></p>
+			</div>
+		</div>
+	</aside>
+	<button class="editor-open" id="open" type="button" hidden>편집</button>
+
+	<div class="stage-wrap" id="stage-wrap">
+		<div class="stage" id="stage">
+
+			<!-- 히어로 -->
+			<header class="hero">
+				<div class="hero__bg" aria-hidden="true"></div>
+
+				<div class="hero__content">
+					<h1 class="hero__title" id="hero-title" data-edit="제목" data-group="작품 정보">제목</h1>
+
+					<p class="hero__meta">
+						<span data-edit="연도" data-group="작품 정보">2024</span>
+						<span data-edit="관람 등급" data-group="작품 정보" data-type="rating">19+</span>
+						<span data-edit="장르" data-group="작품 정보">로맨스/드라마</span>
+						<span data-edit="국가" data-group="작품 정보">한국</span>
+						<span data-edit="상영 시간" data-group="작품 정보">1시간 48분</span>
+						<span class="hero__rating">★&nbsp;<span class="star-val" data-edit="별점" data-group="작품 정보">5.0</span></span>
+					</p>
+
+					<div class="hero__actions">
+						<button class="btn btn--play" type="button">
+							<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+								<path d="M2 1l9 5-9 5z" fill="currentColor" />
+							</svg>
+							<span>재생</span>
+						</button>
+						<button class="btn btn--ghost" type="button">
+							<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+								<path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.4" fill="none" />
+							</svg>
+							<span>찜한 콘텐츠</span>
+						</button>
+					</div>
+
+					<p class="hero__credit"><strong data-edit="감독 라벨" data-group="작품 정보">감독</strong> <span data-edit="감독 이름"
+							data-group="작품 정보">홍길동</span> <i aria-hidden="true"></i> <strong data-edit="출연 라벨"
+							data-group="작품 정보">출연</strong> <span data-edit="출연진" data-group="작품 정보">홍길동, 홍길동, 홍길동, 홍길동</span></p>
+
+					<p class="hero__desc">
+						<span data-edit="줄거리" data-group="작품 정보" data-type="textarea" data-maxvisual="5">곧 가는 그들의 끓는 바이며, 칼이다. 맺어,
+							간에 얼마나 위하여, 그들의 피고 말이다. 같이 피가 크고 이것이다. 가치를 꽃이 바로 가슴이 뜨거운지라, 생생하며, 예가 것이다. 고행을 청춘의 속에 보이는 천자만홍이 없으면, 우리는
+							이상의 그들은 위하여서. 실로 무엇을 갑 노래하며 이상의 풀이 교향악이다.</span>
+						<button class="more" type="button">더보기</button>
+					</p>
+
+					<p class="source" data-edit="이미지 출처" data-group="작품 정보" data-prefix="ⓒ"></p>
+				</div>
+
+				<div class="hero__dots" role="tablist" aria-label="추천 콘텐츠">
+					<button type="button" role="tab" aria-label="1번째"></button>
+					<button type="button" role="tab" aria-label="2번째"></button>
+					<button type="button" role="tab" aria-label="3번째" class="is-active" aria-selected="true"></button>
+					<button type="button" role="tab" aria-label="4번째"></button>
+					<button type="button" role="tab" aria-label="5번째"></button>
+				</div>
+			</header>
+
+			<!-- 콘텐츠 행 -->
+			<main class="rows">
+				<section class="row">
+					<h2 class="row__title">함께 시청한 프로그램</h2>
+
+					<div class="row__wrap">
+						<ul class="row__track" id="track">
+							<li class="card" tabindex="0">
+								<div class="card__poster"><span class="source" data-edit="이미지 출처" data-prefix="ⓒ"></span></div>
+								<div class="card__info"><strong data-edit="제목">제목</strong><span class="card__star">★&nbsp;<span
+											class="star-val" data-edit="별점">4.5</span></span>
+									<p data-edit="상영 시간">2시간 30분</p>
+								</div>
+							</li>
+							<li class="card" tabindex="0">
+								<div class="card__poster"><span class="source" data-edit="이미지 출처" data-prefix="ⓒ"></span></div>
+								<div class="card__info"><strong data-edit="제목">제목</strong><span class="card__star">★&nbsp;<span
+											class="star-val" data-edit="별점">4.5</span></span>
+									<p data-edit="상영 시간">2시간 30분</p>
+								</div>
+							</li>
+							<li class="card" tabindex="0">
+								<div class="card__poster"><span class="source" data-edit="이미지 출처" data-prefix="ⓒ"></span></div>
+								<div class="card__info"><strong data-edit="제목">제목</strong><span class="card__star">★&nbsp;<span
+											class="star-val" data-edit="별점">4.5</span></span>
+									<p data-edit="상영 시간">2시간 30분</p>
+								</div>
+							</li>
+							<li class="card" tabindex="0">
+								<div class="card__poster"><span class="source" data-edit="이미지 출처" data-prefix="ⓒ"></span></div>
+								<div class="card__info"><strong data-edit="제목">제목</strong><span class="card__star">★&nbsp;<span
+											class="star-val" data-edit="별점">4.5</span></span>
+									<p data-edit="상영 시간">2시간 30분</p>
+								</div>
+							</li>
+							<li class="card" tabindex="0">
+								<div class="card__poster"><span class="source" data-edit="이미지 출처" data-prefix="ⓒ"></span></div>
+								<div class="card__info"><strong data-edit="제목">제목</strong><span class="card__star">★&nbsp;<span
+											class="star-val" data-edit="별점">4.5</span></span>
+									<p data-edit="상영 시간">2시간 30분</p>
+								</div>
+							</li>
+							<li class="card" tabindex="0">
+								<div class="card__poster"><span class="source" data-edit="이미지 출처" data-prefix="ⓒ"></span></div>
+								<div class="card__info"><strong data-edit="제목">제목</strong><span class="card__star">★&nbsp;<span
+											class="star-val" data-edit="별점">4.5</span></span>
+									<p data-edit="상영 시간">2시간 30분</p>
+								</div>
+							</li>
+							<li class="card" tabindex="0">
+								<div class="card__poster"><span class="source" data-edit="이미지 출처" data-prefix="ⓒ"></span></div>
+								<div class="card__info"><strong data-edit="제목">제목</strong><span class="card__star">★&nbsp;<span
+											class="star-val" data-edit="별점">4.5</span></span>
+									<p data-edit="상영 시간">2시간 30분</p>
+								</div>
+							</li>
+						</ul>
+
+						<button class="row__next" id="next" type="button" aria-label="다음 콘텐츠 보기" tabindex="-1">
+							<svg width="26" height="46" viewBox="0 0 26 46" aria-hidden="true">
+								<path d="M3 2l20 21L3 44" stroke="currentColor" stroke-width="2.6" fill="none" />
+							</svg>
+						</button>
+					</div>
+				</section>
+			</main>
+
+			<p class="watermark">DESIGN ⓒ HUNEE</p>
+
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js"></script>
+	<script src="script.js" defer></script>
+
+</body>
+
+</html>
