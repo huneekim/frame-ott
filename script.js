@@ -675,7 +675,7 @@
     const side = editor.hidden ? 0 : editor.offsetWidth;
     const scale = Math.min(
       1,
-      (document.documentElement.clientWidth - side) / full,
+      (document.documentElement.clientWidth - side - 50) / full,
     );
     stage.style.setProperty("--scale", scale);
     wrap.style.width = full * scale + "px";
