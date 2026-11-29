@@ -85,15 +85,23 @@
   function setupImage(poster, layerParent, labelText) {
     const imageField = document.createElement("div");
     imageField.className = "image-field";
+    const imgCaption = document.createElement("span");
+    imgCaption.className = "image-field__label";
+    imgCaption.textContent = labelText;
+    const imgRow = document.createElement("div");
+    imgRow.className = "ep-img";
     const imgLabel = document.createElement("label");
-    imgLabel.textContent = labelText;
+    imgLabel.className = "imgBtn";
+    const imgBtnText = document.createElement("span");
+    imgBtnText.textContent = "이미지 추가";
     const file = document.createElement("input");
     file.type = "file";
     file.accept = "image/*";
     const del = document.createElement("button");
     del.type = "button";
-    del.className = "editor__btn";
-    del.textContent = "이미지 삭제";
+    del.className = "imgDel";
+    del.textContent = "삭제";
+    del.hidden = true; // 이미지가 있을 때만 표시
     let url = null;
     let source = null; // 현재 이미지 원본(File/Blob): 상태 저장용
 
@@ -164,6 +172,8 @@
       nat.h = 0;
       resetView();
       file.value = "";
+      imgBtnText.textContent = "이미지 추가";
+      del.hidden = true;
     };
     // 이미지 불러오기 (파일 선택 / 저장된 상태 복원 공용). saved: 저장해 둔 확대·이동 값
     const load = (blob, saved) =>
@@ -176,6 +186,8 @@
         poster.classList.add("has-image");
         poster.title =
           "휠: 확대/축소 · 드래그: 이동 · 더블클릭: 원위치";
+        imgBtnText.textContent = "이미지 변경";
+        del.hidden = false;
         nat.w = 0;
         nat.h = 0;
         resetView();
@@ -248,8 +260,9 @@
       if (url) resetView();
     });
 
-    imgLabel.appendChild(file);
-    imageField.append(imgLabel, del);
+    imgLabel.append(imgBtnText, file);
+    imgRow.append(imgLabel, del);
+    imageField.append(imgCaption, imgRow);
     // 상태 저장 / 복원
     const get = () =>
       source
@@ -478,19 +491,34 @@
   );
   showTab("info");
 
-  // 초기화
+  // 초기화 (확인 모달)
+  const modal = document.getElementById("modal");
+  const doReset = () => {
+    imageClears.forEach((c) => c());
+    resetExpand();
+    defaults.forEach((f) => {
+      f.input.value = f.value;
+      f.els.forEach((el) => {
+        el.textContent = show(f, f.value);
+      });
+    });
+    runAutosize();
+  };
   document
     .getElementById("reset")
     .addEventListener("click", () => {
-      imageClears.forEach((c) => c());
-      resetExpand();
-      defaults.forEach((f) => {
-        f.input.value = f.value;
-        f.els.forEach((el) => {
-          el.textContent = show(f, f.value);
-        });
-      });
-      runAutosize();
+      modal.classList.add("open");
+    });
+  document
+    .getElementById("mNo")
+    .addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+  document
+    .getElementById("mYes")
+    .addEventListener("click", () => {
+      doReset();
+      modal.classList.remove("open");
     });
 
   // ===== 현재 상태 저장 / 불러오기 (브라우저 IndexedDB: 이미지 포함) =====

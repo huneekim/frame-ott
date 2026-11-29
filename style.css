@@ -871,6 +871,192 @@ body.light .editor-open {
   color: #fff;
 }
 
+/* ===== 사이드바 (참조: 이미지 버튼 / 초기화 모달 / 섹션 제목) ===== */
+.editor .image-field__label {
+  color: #aaa;
+  font-size: 0.8125rem;
+}
+
+.editor .ep-img {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.editor .imgBtn,
+.editor .imgDel {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  height: 1.625rem;
+  padding: 0 0.625rem;
+  border: none;
+  border-radius: 0.25rem;
+  background: #333;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.editor .imgBtn:hover {
+  background: #444;
+}
+
+.editor .imgDel:hover {
+  background: #d9534f;
+}
+
+.editor .imgDel[hidden] {
+  display: none;
+}
+
+.editor .imgBtn input {
+  display: none;
+}
+
+#reset:hover {
+  background: #d9534f;
+  color: #fff;
+}
+
+.editor .group {
+  border-bottom: 0;
+}
+
+.editor .group__title {
+  margin: 1.5rem 1.25rem 0.75rem;
+  padding: 0 0 0.625rem;
+  border-bottom: 0.0625rem solid #333;
+}
+
+.editor [data-tab]:first-child .group__title {
+  margin-top: 1.25rem;
+}
+
+.editor .fields {
+  padding: 0 1.25rem 0;
+}
+
+.editor input:not([type="file"]) {
+  height: 2.25rem;
+}
+
+.editor textarea {
+  height: auto;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  width: 20rem;
+  max-width: calc(100vw - 2.5rem);
+  padding: 1.5rem;
+  border: 0.0625rem solid #333;
+  border-radius: 0.5rem;
+  background: #202020;
+  box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.4);
+  color: #eee;
+}
+
+.modal-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.modal-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #aaa;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.modalBtn {
+  height: 2rem;
+  padding: 0 1rem;
+  border-radius: 0.25rem;
+  background: #333;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.modalBtn.cancel:hover {
+  background: #444;
+}
+
+.modalBtn.confirm {
+  background: #d9534f;
+}
+
+.modalBtn.confirm:hover {
+  background: #c9302c;
+}
+
+body.light .editor .group__title {
+  border-bottom-color: #ddd;
+}
+
+body.light .editor .imgBtn,
+body.light .editor .imgDel,
+body.light .modalBtn {
+  background: #e8e8e8;
+  color: #111;
+}
+
+body.light .editor .imgBtn:hover,
+body.light .modalBtn.cancel:hover {
+  background: #d8d8d8;
+}
+
+body.light .editor .imgDel:hover,
+body.light #reset:hover,
+body.light .modalBtn.confirm {
+  background: #d9534f;
+  color: #fff;
+}
+
+body.light .modalBtn.confirm:hover {
+  background: #c9302c;
+}
+
+body.light .editor .image-field__label {
+  color: #666;
+}
+
+body.light .modal-box {
+  background: #fff;
+  border-color: #ddd;
+  color: #222;
+}
+
+body.light .modal-title {
+  color: #111;
+}
+
+body.light .modal-desc {
+  color: #666;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

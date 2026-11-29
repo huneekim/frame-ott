@@ -46,6 +46,15 @@
 	</aside>
 	<button class="editor-open" id="open" type="button" hidden>편집</button>
 
+	<div class="modal-overlay" id="modal">
+		<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+			<p class="modal-title" id="modal-title">정말 초기화하시겠습니까?</p>
+			<p class="modal-desc">모든 내용이 처음 상태로 되돌아가며 되돌릴 수 없습니다.</p>
+			<div class="modal-actions"><button class="modalBtn cancel" type="button" id="mNo">아니오</button><button
+					class="modalBtn confirm" type="button" id="mYes">예</button></div>
+		</div>
+	</div>
+
 	<div class="stage-wrap" id="stage-wrap">
 		<div class="stage" id="stage">
 
