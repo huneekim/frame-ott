@@ -1,8 +1,8 @@
 // ===== 편집 사이드바 =====
 (function () {
-  const editor = document.getElementById("editor");
+  const editor = document.getElementById("sidebar");
   const body = document.getElementById("editor-body");
-  const openBtn = document.getElementById("open");
+  const openBtn = document.getElementById("openBtn");
   const defaults = []; // 초기화용 원본 값
   const autosizers = []; // 텍스트 영역 높이 자동 조절 함수
   const imageClears = []; // 초기화용 카드 이미지 제거 함수
@@ -327,7 +327,7 @@
         const btns = RATINGS.map((o) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "editor__btn";
+          btn.className = "sidebar__btn";
           btn.textContent = o;
           btn.dataset.v = o;
           btn.addEventListener("click", () => {
@@ -454,7 +454,7 @@
   [0, 1, 2, 3, 4, 5, 6].forEach((n) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "editor__btn";
+    btn.className = "sidebar__btn";
     btn.dataset.n = n;
     btn.textContent = n === 0 ? "없음" : String(n);
     btn.setAttribute("aria-pressed", String(n === 0));
@@ -467,7 +467,7 @@
   resetExpand = () => expand(0);
 
   // 세로 탭: 작품 정보 / 카드 전환
-  const tabs = document.querySelectorAll(".editor__tab");
+  const tabs = document.querySelectorAll(".tabBtn");
   function showTab(name) {
     tabs.forEach((t) =>
       t.setAttribute(
@@ -481,7 +481,7 @@
     list.forEach((d) => {
       d.hidden = d.dataset.tab !== name;
     });
-    editor.querySelector(".editor__main").scrollTop = 0;
+    editor.querySelector(".sidebar__main").scrollTop = 0;
     runAutosize();
   }
   tabs.forEach((t) =>
@@ -492,7 +492,7 @@
   showTab("info");
 
   // 초기화 (확인 모달)
-  const modal = document.getElementById("modal");
+  const modal = document.getElementById("resetModalOverlay");
   const doReset = () => {
     imageClears.forEach((c) => c());
     resetExpand();
@@ -505,7 +505,7 @@
     runAutosize();
   };
   document
-    .getElementById("reset")
+    .getElementById("resetBtn")
     .addEventListener("click", () => {
       modal.classList.add("open");
     });
@@ -525,8 +525,8 @@
   const DB_NAME = "ott-home-editor";
   const STORE = "state";
   const STATE_KEY = "current";
-  const saveBtn = document.getElementById("save");
-  const savedAt = document.getElementById("saved-at");
+  const saveBtn = document.getElementById("saveBtn");
+  const savedAt = document.getElementById("savedAt");
 
   const openDb = () =>
     new Promise((resolve, reject) => {
@@ -647,7 +647,7 @@
 
   // 열기 / 닫기
   document
-    .getElementById("close")
+    .getElementById("closeBtn")
     .addEventListener("click", () => {
       editor.hidden = true;
       openBtn.hidden = false;
@@ -695,7 +695,7 @@
 (function () {
   const wrap = document.getElementById("stage-wrap");
   const stage = document.getElementById("stage");
-  const editor = document.getElementById("editor");
+  const editor = document.getElementById("sidebar");
 
   function fit() {
     const full = 1920; // 기준 가로 (120rem @ 16px)
@@ -713,16 +713,16 @@
   fit();
   window.addEventListener("resize", fit);
   document
-    .getElementById("close")
+    .getElementById("closeBtn")
     .addEventListener("click", fit);
   document
-    .getElementById("open")
+    .getElementById("openBtn")
     .addEventListener("click", fit);
 })();
 
 // ===== 이미지로 저장 (1920×1200 PNG) =====
 (function () {
-  const btn = document.getElementById("capture");
+  const btn = document.getElementById("captureBtn");
   const stage = document.getElementById("stage");
   const OUT_W = 1920; // 120rem @ 16px
   const OUT_H = 1200; // 75rem @ 16px
@@ -934,7 +934,7 @@ dots.forEach((dot) => {
 
 // ===== 화이트 / 다크 모드 전환 =====
 (function () {
-  const btn = document.getElementById("theme");
+  const btn = document.getElementById("themeBtn");
   const KEY = "ott-home-theme";
 
   function apply(light) {

@@ -13,16 +13,16 @@
 <body>
 
 	<!-- 편집 사이드바 -->
-	<aside class="editor" id="editor" aria-label="편집">
-		<nav class="editor__rail" role="tablist" aria-orientation="vertical" aria-label="편집 구분">
-			<button class="editor__tab" type="button" role="tab" data-tab="info" aria-selected="true">작품 정보</button>
-			<button class="editor__tab" type="button" role="tab" data-tab="card" aria-selected="false">카드</button>
-			<button class="editor__theme" id="theme" type="button" aria-pressed="false" aria-label="화이트 모드로 전환"
+	<aside class="sidebar" id="sidebar" aria-label="편집">
+		<nav class="sidebar__tabs" role="tablist" aria-orientation="vertical" aria-label="편집 구분">
+			<button class="tabBtn" type="button" role="tab" data-tab="info" aria-selected="true">작품 정보</button>
+			<button class="tabBtn" type="button" role="tab" data-tab="card" aria-selected="false">카드</button>
+			<button class="themeBtn" id="themeBtn" type="button" aria-pressed="false" aria-label="화이트 모드로 전환"
 				title="화이트 모드로 전환">
-				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+				<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
 					<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor" />
 				</svg>
-				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+				<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
 					<circle cx="12" cy="12" r="4.2" fill="currentColor" />
 					<path
 						d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
@@ -30,23 +30,23 @@
 				</svg>
 			</button>
 		</nav>
-		<div class="editor__main">
-			<div class="editor__head">
+		<div class="sidebar__main">
+			<div class="sidebar__header">
 				<h2>편집</h2>
-				<button class="editor__btn" id="reset" type="button">초기화</button>
-				<button class="editor__btn" id="close" type="button" aria-label="사이드바 닫기">닫기</button>
+				<button class="sidebar__btn" id="resetBtn" type="button">초기화</button>
+				<button class="sidebar__btn" id="closeBtn" type="button" aria-label="사이드바 닫기">닫기</button>
 			</div>
 			<div id="editor-body"></div>
-			<div class="editor__foot">
-				<button class="editor__action editor__action--save" id="save" type="button">현재 상태 저장</button>
-				<button class="editor__action editor__action--capture" id="capture" type="button">이미지로 저장</button>
-				<p class="editor__saved" id="saved-at" aria-live="polite"></p>
+			<div class="sidebar__foot">
+				<button class="editor__action editor__action--save" id="saveBtn" type="button">현재 상태 저장</button>
+				<button class="editor__action editor__action--capture" id="captureBtn" type="button">이미지로 저장</button>
+				<p class="savedAt" id="savedAt" aria-live="polite"></p>
 			</div>
 		</div>
 	</aside>
-	<button class="editor-open" id="open" type="button" hidden>편집</button>
+	<button class="editor-open" id="openBtn" type="button" hidden>편집</button>
 
-	<div class="modal-overlay" id="modal">
+	<div class="modal-overlay" id="resetModalOverlay">
 		<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
 			<p class="modal-title" id="modal-title">정말 초기화하시겠습니까?</p>
 			<p class="modal-desc">모든 내용이 처음 상태로 되돌아가며 되돌릴 수 없습니다.</p>
